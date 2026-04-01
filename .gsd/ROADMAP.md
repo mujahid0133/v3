@@ -11,22 +11,23 @@
 
 ## Phases
 
-### Phase 1: Local-First Immutable Data Foundation
+### Phase 1: Formal Software Requirements Specification (SRS)
 **Status**: ⬜ Not Started
-**Objective**: Build the core, headless event-sourced data engine in Dart. Define the models for ledgers, inventory, and the append-only mutation rules with SHA checksum locking.
-**Requirements**: REQ-01, REQ-02, REQ-06
+**Objective**: Build a comprehensive, tech-agnostic SRS document detailing User Flows, Business Rules, constraints, and Unified Ledger interaction logic.
+**Requirements**: REQ-01 through REQ-09 (Analysis Stage)
 
-### Phase 2: P2P Sync & Basic Operations
+### Phase 2: Local-First Immutable Data Foundation
 **Status**: ⬜ Not Started
-**Objective**: Implement local Wi-Fi peer-to-peer communication to synchronize the event log across internal devices. Build standard CRUD UIs for ledger and inventory.
-**Requirements**: REQ-03, REQ-09
+**Objective**: Execute the foundational logic modeling of the event-sourced data engine according to the SRS. Implement the append-only mutation rules with checksum locking.
 
-### Phase 3: B2B Unified Ledger & Cryptography
+### Phase 3: P2P Sync & Basic Operations
 **Status**: ⬜ Not Started
-**Objective**: Generate Tenant keypairs. Build the central relay server integration to pass B2B Pull Requests. Implement the mutual-consent UI for invoice approval and ledger locking.
-**Requirements**: REQ-04, REQ-05, REQ-07
+**Objective**: Develop local Wi-Fi peer-to-peer event synchronizer. Wire up fundamental views for the local database read models.
 
-### Phase 4: Roles, Dashboards, & UI Polish
+### Phase 4: B2B Unified Ledger & Cryptography
 **Status**: ⬜ Not Started
-**Objective**: Scaffold tenant-specific dashboards (Loom, Stone Worker, Accountant). Polish the iOS-first UI and generate the PDF bill functionality.
-**Requirements**: REQ-08
+**Objective**: Setup asymmetric keypair generation, server relay integration, and the cross-tenant authorization flow established in the SRS.
+
+### Phase 5: Roles, Dashboards, & UI Polish
+**Status**: ⬜ Not Started
+**Objective**: Complete the role-specific views. Ensure all user flows mapped in the SRS are functioning gracefully in offline scenarios.
