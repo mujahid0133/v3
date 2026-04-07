@@ -35,28 +35,47 @@ At the absolute center of the tenant's operation is the **Daybook** workflow. It
 
 ### 3.1 The Left Side (Incoming / Debit)
 - **Primary Entries:** Incoming payments from past bills, cash received in advance.
+- **Billbook Totals (Cash Sales):** Aggregated totals from cash sales generated out of the Billbook.
 - **Cash Carryover:** "Previous Day Cash" is logged to maintain the running total.
 - **Balancing Entries (The "Miracle" Match):** When goods leave on credit, the value is written to the Right side. To numerically even out the bottom-line totals of both pages, a phantom/balancing record of the exact same credit bill amount is logged here on the Left side.
 
 ### 3.2 The Right Side (Outgoing / Credit)
 - **Expenses & Vendors:** Payments sent to contracted parties (e.g., Embroidery Vendors, Loom Operators—who are treated as separate Tenant boxes in the Ecosystem), shop expenses, and bank deposits.
-- **Billbook Totals:** Aggregated totals from Cash Sales.
-- **Credit Bills:** Value of goods sent out to customers/partners on credit.
+- **Credit Bills:** Value of goods sent out to customers/partners on credit derived from the Billbook.
 
 ### 3.3 Credit-Based Focus
 The entire system's underlying accounting revolves around credit. "Credit Bills" generated from an external or separate billbook dictate the bulk of the right-side values, tying directly into the Unified Ledger balances owed by other Tenants.
 
 ---
 
-## 4. Fundamental System Rules
+## 4. Credit Bill & Billbook Mechanics
+
+To bridge the gap between physical inventory leaving the warehouse and monetary values hitting the Daybook, the system utilizes the **Billbook**.
+
+### 4.1 The Billbook Workflow
+The Billbook is the itemized ledger of goods leaving the business. 
+- **Two Modalities:** It produces either **Cash Bills** (immediate payment) or **Credit Bills** (deferred payment).
+- **Daybook Integration:** 
+  - The sum of all Cash Bills feeds directly into the Left Side of the Daybook ("Cash Sale").
+  - The totals for Credit Bills feed into the Right Side of the Daybook (with their phantom mirrors on the Left).
+
+### 4.2 Anatomy of a Credit Bill
+When Tenant A creates a Credit Bill for Tenant B:
+1. **Item Attachment:** Specific finished goods (or raw materials) from the Textile Pipeline are attached to the bill with exact quantities and agreed rates.
+2. **Ledger Impact:** The total value of the goods immediately increases the "Receivables" balance for Tenant A against Tenant B.
+3. **Ecosystem Generation:** This Credit Bill is the exact payload that gets packaged into the `InvoiceEvent` during the B2B Pull Request flow. It isn't just a text record; it is the cryptographic proof of goods transferred on credit.
+
+---
+
+## 5. Fundamental System Rules
 
 ### 4.1 Immutable Event Logging
 - **Rule 1 (Append-Only):** No existing data record can ever be modified or deleted. Every user action is recorded as a new mathematical "Event".
 - **Rule 2 (Event Anatomy):** An Event contains the *Who*, *What*, *When*, and an exact cryptographic link to the *Previous Event*.
-- **Rule 3 (Corrections):** Mistakes must be corrected by appending a "VOID" event followed by a new "CREATE" event.
+- **Rule 3 (Corrections):** Mistakes must be corrected by appending a "VOID" event followed by a new "CREATE" event. and can restore the entry too but thats also gonna be added to its event log.
 
-### 4.2 Offline-First Execution
-- **Rule 4 (Local Truth):** A device's local database is its absolute source of truth, yielding zero latency for standard operations.
+### 4.2 Sync Hierarchy & Offline Execution
+- **Rule 4 (Local Latency vs Server Truth):** For immediate operation, a device's local database acts as its responsive interface, yielding zero latency. However, because local devices can be unreliable or lost, **the Server acts as the ultimate absolute Source of Truth once synced**. Any conflicts between a local device and the server are strictly resolved in favor of the server's event log. 
 
 ### 4.3 Textile Production Pipeline
 The system models inventory as it transitions through distinct, sequential production states:
@@ -69,7 +88,7 @@ The system models inventory as it transitions through distinct, sequential produ
 
 ---
 
-## 5. The B2B Unified Ledger Flow
+## 6. The B2B Unified Ledger Flow
 
 Instead of two companies holding separate, misaligned ledgers for the same transaction, they share one cryptographically locked Pull Request.
 
@@ -81,5 +100,5 @@ Instead of two companies holding separate, misaligned ledgers for the same trans
 
 ---
 
-## 6. Future Scope (Beyond MVP)
+## 7. Future Scope (Beyond MVP)
 - **MCP Server Capabilities:** Eventually, the full ERP will be controllable programmatically via an MCP-type server interface, allowing AI or automation agents to execute full actions for users. This is documented for architectural awareness but is explicitly excluded from the MVP phase.

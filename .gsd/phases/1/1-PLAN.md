@@ -20,7 +20,7 @@ To completely step away from the code stack (no Dart, no Flutter) and define exa
   <files>.gsd/SRS.md</files>
   <action>
     Create the `.gsd/SRS.md` file. 
-    Detail the core business rules for the Textile production pipeline (Thread -> Dyeing -> Loom -> Stone -> Wash).
+    Detail the core business rules for the Textile production pipeline (Thread -> Dyeing -> Loom -> Embroidery/Stone(different stage based on different designs and requirements.) -> Wash).
     Write plain-English rules regarding Event Immutability (no updating existing records, only voiding/appending).
   </action>
   <verify>test -f .gsd/SRS.md</verify>
@@ -40,6 +40,6 @@ To completely step away from the code stack (no Dart, no Flutter) and define exa
 </task>
 
 ## Success Criteria
-- [ ] A formal `.gsd/SRS.md` document exists.
-- [ ] Core business rules and textile production stages are fully explained.
-- [ ] The "unified ledger" and "offline-first constraints" are modeled as user flows rather than programmatic logic.
+- [x] A formal `.gsd/SRS.md` document exists.
+- [x] Core business rules and textile production stages are fully explained.
+- [x] The "unified ledger" and "offline-first constraints" are modeled as user flows rather than programmatic logic.
