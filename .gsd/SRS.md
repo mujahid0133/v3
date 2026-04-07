@@ -29,17 +29,36 @@ The system models businesses as completely distinct "Boxes" (Tenants).
 
 ---
 
-## 3. Core Business Rules
+## 3. Core Daily Workflow (The Daybook)
 
-### 3.1 Immutable Event Logging
+At the absolute center of the tenant's operation is the **Daybook** workflow. It captures everything done in a single day, driving a strict, credit-based accounting mechanism. The primary goal is that the total amounts on both sides must miraculously balance identically at the end of the day.
+
+### 3.1 The Left Side (Incoming / Debit)
+- **Primary Entries:** Incoming payments from past bills, cash received in advance.
+- **Cash Carryover:** "Previous Day Cash" is logged to maintain the running total.
+- **Balancing Entries (The "Miracle" Match):** When goods leave on credit, the value is written to the Right side. To numerically even out the bottom-line totals of both pages, a phantom/balancing record of the exact same credit bill amount is logged here on the Left side.
+
+### 3.2 The Right Side (Outgoing / Credit)
+- **Expenses & Vendors:** Payments sent to contracted parties (e.g., Embroidery Vendors, Loom Operators—who are treated as separate Tenant boxes in the Ecosystem), shop expenses, and bank deposits.
+- **Billbook Totals:** Aggregated totals from Cash Sales.
+- **Credit Bills:** Value of goods sent out to customers/partners on credit.
+
+### 3.3 Credit-Based Focus
+The entire system's underlying accounting revolves around credit. "Credit Bills" generated from an external or separate billbook dictate the bulk of the right-side values, tying directly into the Unified Ledger balances owed by other Tenants.
+
+---
+
+## 4. Fundamental System Rules
+
+### 4.1 Immutable Event Logging
 - **Rule 1 (Append-Only):** No existing data record can ever be modified or deleted. Every user action is recorded as a new mathematical "Event".
 - **Rule 2 (Event Anatomy):** An Event contains the *Who*, *What*, *When*, and an exact cryptographic link to the *Previous Event*.
 - **Rule 3 (Corrections):** Mistakes must be corrected by appending a "VOID" event followed by a new "CREATE" event.
 
-### 3.2 Offline-First Execution
+### 4.2 Offline-First Execution
 - **Rule 4 (Local Truth):** A device's local database is its absolute source of truth, yielding zero latency for standard operations.
 
-### 3.3 Textile Production Pipeline
+### 4.3 Textile Production Pipeline
 The system models inventory as it transitions through distinct, sequential production states:
 1. **Thread Purchase:** Raw material acquired.
 2. **Dyeing:** Property transformation (color).
@@ -50,7 +69,7 @@ The system models inventory as it transitions through distinct, sequential produ
 
 ---
 
-## 4. The B2B Unified Ledger Flow
+## 5. The B2B Unified Ledger Flow
 
 Instead of two companies holding separate, misaligned ledgers for the same transaction, they share one cryptographically locked Pull Request.
 
@@ -62,5 +81,5 @@ Instead of two companies holding separate, misaligned ledgers for the same trans
 
 ---
 
-## 5. Future Scope (Beyond MVP)
+## 6. Future Scope (Beyond MVP)
 - **MCP Server Capabilities:** Eventually, the full ERP will be controllable programmatically via an MCP-type server interface, allowing AI or automation agents to execute full actions for users. This is documented for architectural awareness but is explicitly excluded from the MVP phase.
