@@ -12,7 +12,7 @@
 ## Phases
 
 ### Phase 1: Formal Software Requirements Specification (SRS)
-**Status**: ✅ Complete
+**Status**: 🔄 In Progress
 **Objective**: Build a comprehensive, tech-agnostic SRS document detailing User Flows, Business Rules, constraints, and Unified Ledger interaction logic.
 **Requirements**: REQ-01 through REQ-09 (Analysis Stage)
 
