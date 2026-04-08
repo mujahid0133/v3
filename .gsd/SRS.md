@@ -69,22 +69,32 @@ When Tenant A creates a Credit Bill for Tenant B:
 
 ## 5. Fundamental System Rules
 
-### 4.1 Immutable Event Logging
+### 5.1 Immutable Event Logging
 - **Rule 1 (Append-Only):** No existing data record can ever be modified or deleted. Every user action is recorded as a new mathematical "Event".
 - **Rule 2 (Event Anatomy):** An Event contains the *Who*, *What*, *When*, and an exact cryptographic link to the *Previous Event*.
 - **Rule 3 (Corrections):** Mistakes must be corrected by appending a "VOID" event followed by a new "CREATE" event. and can restore the entry too but thats also gonna be added to its event log.
 
-### 4.2 Sync Hierarchy & Offline Execution
+### 5.2 Sync Hierarchy & Offline Execution
 - **Rule 4 (Local Latency vs Server Truth):** For immediate operation, a device's local database acts as its responsive interface, yielding zero latency. However, because local devices can be unreliable or lost, **the Server acts as the ultimate absolute Source of Truth once synced**. Any conflicts between a local device and the server are strictly resolved in favor of the server's event log. 
 
-### 4.3 Textile Production Pipeline
-The system models inventory as it transitions through distinct, sequential production states:
-1. **Thread Purchase:** Raw material acquired.
-2. **Dyeing:** Property transformation (color).
-3. **Looming:** Inventory type transformation (Thread into Shawl).
-4. **Embroidery/Stone Working:** Design elements applied depending on product requirements. Multiple workers can be assigned.
-5. **Washing & Pressing:** Final polish stage.
-6. **Finished Goods:** Inventory is locked and marked available for sale.
+### 5.3 Manufacturing & Procurement (Workflow)
+The ERP handles inventory not as generic "items", but through a specific transformational workflow aligned strictly with physical operations.
+
+#### A. Raw Material Intake
+Only three baseline materials enter the procurement phase:
+1. **Raw Thread:** The foundational weaving input.
+2. **Chokra:** A 4-shawl uncut square (mostly wool).
+3. **Thaans:** Long reels of specific fabric (Lawn, Velvet, Swiss).
+
+*(Edge Case - Raw Resale):* At any point, Thaans or Chokras can completely bypass the production pipeline and be sold raw to trusted customers via the Billbook for a clean profit margin.
+
+#### B. Weaving & Partner Ledgering
+When Raw Thread transitions into production, it is handed over to a **Loom Partner**.
+- **The Ledgering Rule:** Raw thread is transferred onto the Loom Partner's ledger at the explicitly declared purchase-price rate (which factors in the waste/theft penalty padding). From the Loom Partner's perspective, this is simply the "purchased value".
+- **The Consumption Rule:** The ERP does not track exactly how much raw thread physically comes back. Instead, the Loom Operator reports the amount of thread used *per woven shawl*. The system mathematically deducts this consumed amount from their ledger balance to track Work-In-Progress and efficiency.
+
+#### C. Woven Production (WIP Phase 1)
+Following the co-design of the jacquard shawls, the Loom Partner weaves the base product. This event mathematically transforms `{Raw Thread} + {Loom Labor}` into a `{Base Woven Shawl}` in the ERP's inventory, ready for the external Value Addition phases.
 
 ---
 
