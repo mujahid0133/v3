@@ -13,9 +13,10 @@ The system models businesses as completely distinct "Boxes" (Tenants).
 
 ### 2.1 The Tenant (The Independent Business)
 - Complete isolation. A Tenant has its own secure database instance.
-- **Internal Sync:** The workers inside a Tenant synchronize their data in two ways:
-  - *Local Area Network (LAN):* Peer-to-Peer (P2P) sync directly between devices (vital for warehouses with zero internet).
-  - *Wide Area Network (WAN):* If workers are at different warehouses, their local devices sync via a central relay server.
+- **Internal Sync & Storage:** The workers inside a Tenant synchronize their data in three ways:
+  - *Local Area Network (LAN) P2P:* Direct device-to-device streaming (vital for warehouses with zero internet).
+  - *Local Anchor Server:* A dedicated local machine running on the warehouse LAN. It acts as a massive bridge, pulling constant complete snapshots from the Global Server. This serves as a local master-node, providing mobile devices with deep historical data even when external internet infrastructure completely fails.
+  - *Wide Area Network (WAN):* If workers are at different warehouses, their local devices sync directly via the central Global Relay Server.
 
 ### 2.2 The Ecosystem
 - We sell this software to *all* nodes in the supply chain (Vendors, Manufacturers, Customers).
@@ -74,8 +75,11 @@ When Tenant A creates a Credit Bill for Tenant B:
 - **Rule 2 (Event Anatomy):** An Event contains the *Who*, *What*, *When*, and an exact cryptographic link to the *Previous Event*.
 - **Rule 3 (Corrections):** Mistakes must be corrected by appending a "VOID" event followed by a new "CREATE" event. and can restore the entry too but thats also gonna be added to its event log.
 
-### 5.2 Sync Hierarchy & Offline Execution
+### 5.2 Sync Hierarchy, Offline Bounds & Selective Caching
 - **Rule 4 (Local Latency vs Server Truth):** For immediate operation, a device's local database acts as its responsive interface, yielding zero latency. However, because local devices can be unreliable or lost, **the Server acts as the ultimate absolute Source of Truth once synced**. Any conflicts between a local device and the server are strictly resolved in favor of the server's event log. 
+- **Rule 5 (Selective Local Data Persistence):** Mobile devices possess finite storage and cannot harbor years of deep event logs.
+  - *Historical Purging:* Granular, closed transaction logs (e.g., individual shawls sold months ago on a closed bill) are continuously purged from mobile memory to optimize space. They are stored permanently only on the Cloud and Local Anchor Servers.
+  - *Permanent Aggregate Caching:* To guarantee zero-friction offline operability, the mobile device *permanently caches* two factors: **Aggregate Balances** (the running Khata of every client/vendor) and **Open Invoices** (pending/unpaid bills). An offline worker can check a running tally or accept payment for a two-year-old pending invoice instantaneously, entirely decoupled from the purged historical logs.
 
 ### 5.3 Manufacturing & Procurement (Workflow)
 The ERP handles inventory not as generic "items", but through a specific transformational workflow aligned strictly with physical operations.
