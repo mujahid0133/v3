@@ -1,6 +1,6 @@
 # SPEC.md — Project Specification
 
-> **Status**: `NOT FINALIZED`
+> **Status**: `Not FINALIZED`
 
 ## Vision
 A revolutionary, local-first ERP tailored for the textile industry. It guarantees uninterrupted internal operations through local P2P sync and an immutable database, while eliminating B2B reconciliation latency via a cryptographically secured "Unified Ledger" that treats inter-tenant transactions like GitHub Pull Requests.

@@ -40,6 +40,7 @@ To completely step away from the code stack (no Dart, no Flutter) and define exa
 </task>
 
 ## Success Criteria
-- [x] A formal `.gsd/SRS.md` document exists.
-- [x] Core business rules and textile production stages are fully explained.
-- [x] The "unified ledger" and "offline-first constraints" are modeled as user flows rather than programmatic logic.
+- [ ] A formal `.gsd/SRS.md` document exists.
+- [ ] Core business rules and textile production stages are fully explained.
+- [ ] The "unified ledger" and "offline-first constraints" are modeled as user flows rather than programmatic logic.
+no everything is not yet explained fully and not even correctly
